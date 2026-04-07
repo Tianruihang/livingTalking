@@ -75,7 +75,7 @@ def llm_wenda_response(message,nerfreal:BaseReal):
     else:
         logger.error(f"Error in llm_wenda_response: {response.status_code} - {response.text}")
 
-def llm_java_wenda_response(message,nerfreal:BaseReal):
+def llm_java_wenda_response(message,sessionid,nerfreal:BaseReal):
     start = time.perf_counter()
     import requests
     headers = {
@@ -83,7 +83,9 @@ def llm_java_wenda_response(message,nerfreal:BaseReal):
     }
     data = {
         "prompt": message,
+        "session_id": sessionid
     }
+    logger.info(f"-------===========sessionid is: {sessionid}============-------")
     url = "http://127.0.0.1:9885/chatgpt/api/getWendaContent/zhonghang"
     response = requests.post(url, headers=headers, json=data)
     # logger.info(f'llm_java_wenda_response: {response.text}')

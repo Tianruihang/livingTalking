@@ -424,7 +424,7 @@ async def human(request):
             nerfreals[sessionid].put_msg_txt(params['text'])
         elif params['type']=='chat':
             #====================替换大模型==================
-            await asyncio.get_event_loop().run_in_executor(None, llm_java_wenda_response, params['text'],nerfreals[sessionid])
+            await asyncio.get_event_loop().run_in_executor(None, llm_java_wenda_response, params['text'],sessionid,nerfreals[sessionid])
             #nerfreals[sessionid].put_msg_txt(res)
             result_msg = nerfreals[sessionid].get_result_msg()
             # 检查是否为 None 或非字符串类型
